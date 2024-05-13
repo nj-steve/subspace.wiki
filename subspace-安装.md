@@ -12,6 +12,8 @@ chmod +x subspace-farmer-ubuntu-x86_64-skylake-gemini-3h-2024-mar-29
 
 chmod +x subspace-node-ubuntu-x86_64-skylake-gemini-3h-2024-mar-29
 
+### 官方示例：
+<pre>
 # Replace `INSERT_YOUR_ID` with a nickname you choose
 # Copy all of the lines below, they are all part of the same command
   ./subspace-node-ubuntu-x86_64-skylake-gemini-3h-2024-mar-29 \
@@ -20,8 +22,11 @@ chmod +x subspace-node-ubuntu-x86_64-skylake-gemini-3h-2024-mar-29
     --base-path NODE_DATA_PATH \
     --farmer \
     --name "INSERT_YOUR_ID"
+</pre>
 
+### 脚本示例
 startnode.sh	
+<pre>
 #!/bin/bash
 # Replace `INSERT_YOUR_ID` with a nickname you choose
 # Copy all of the lines below, they are all part of the same command
@@ -37,7 +42,7 @@ setsid ./subspace-node run \
   --rpc-methods unsafe \
   --rpc-cors all \
   --rpc-listen-on 0.0.0.0:9945 >> node.log 2>&1 &
-
+</pre>
 
 Start Advanced CLI Farmer:
 # Replace `PATH_TO_FARM` with location where you want you store plot files
@@ -76,6 +81,27 @@ setsid ./subspace-farmer \
 
 
 ./subspace-farmer farm --reward-address st6m7RZ1MVxX6abMBdLS4XGTjeRmbEX3Qn22spHjZu62VTSBh path=/lotus_data/plot0,size=2100G path=/lotus_data/plot1,size=2100G path=/lotus_data/plot2,size=2100G path=/lotus_data/plot3,size=2100G path=/lotus_data/plot4,size=2100G path=/lotus_data/plot5,size=2100G path=/lotus_data/plot6,size=2100G path=/lotus_data/plot7,size=2100G path=/lotus_data/plot8,size=2100G path=/lotus_data/plot9,size=2100G path=/lotus_data/plot10,size=2100G --out-connections 500 --pending-out-connections 500 --sector-downloading-concurrency 2 --sector-encoding-concurrency 2 --farm-during-initial-plotting=true --node-rpc-url ws://172.20.19.5:9945
-	
-	
-./subspace-farmer farm --reward-address st6m7RZ1MVxX6abMBdLS4XGTjeRmbEX3Qn22spHjZu62VTSBh path=/lotus_data/plot0,size=2100G path=/lotus_data/plot1,size=2100G path=/lotus_data/plot2,size=2100G path=/lotus_data/plot3,size=2100G path=/lotus_data/plot4,size=2100G path=/lotus_data/plot5,size=2100G path=/lotus_data/plot6,size=2100G path=/lotus_data/plot7,size=2100G path=/lotus_data/plot8,size=2100G path=/lotus_data/plot9,size=2100G path=/lotus_data/plot10,size=2100G --out-connections 500 --pending-out-connections 500 --sector-downloading-concurrency 2 --sector-encoding-concurrency 2 --farm-during-initial-plotting=true --node-rpc-url ws://172.20.19.5:9945
+
+<pre>
+./subspace-farmer farm --reward-address st6m7RZ1MVxX6abMBdLS4XGTjeRmbEX3Qn22spHjZu62VTSBh <br/>
+path=/lotus_data/plot0,size=2100G <br/> 
+path=/lotus_data/plot1,size=2100G <br/>
+path=/lotus_data/plot2,size=2100G <br/>
+path=/lotus_data/plot3,size=2100G <br/>
+path=/lotus_data/plot4,size=2100G <br/>
+path=/lotus_data/plot5,size=2100G <br/>
+path=/lotus_data/plot6,size=2100G <br/>
+path=/lotus_data/plot7,size=2100G <br/>
+path=/lotus_data/plot8,size=2100G <br/>
+path=/lotus_data/plot9,size=2100G <br/>
+path=/lotus_data/plot10,size=2100G <br/>
+--out-connections 500 <br/>
+--pending-out-connections 500 <br/>
+--sector-downloading-concurrency 2 <br/>
+--sector-encoding-concurrency 2 <br/>
+--farm-during-initial-plotting=true <br/>
+--node-rpc-url ws://172.20.19.5:9945
+</pre>
+
+
+
