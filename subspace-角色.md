@@ -18,3 +18,9 @@ Operators are responsible for validating and executing transactions, producing e
 Timekeepers on the Subspace Network are responsible for running the Proof-of-Time chain and maintaining the randomness beacon for the consensus chain.<br/>
 成为一名计时员<br/>
 子空间网络上的计时器负责运行时间证明链并维护共识链的随机性信标。
+
+Timekeepers<br/>
+Gemini-3g introduces Proof-of-Time and a new, optional role has been added to the node. Timekeepers help run PoT to ensure the security of the network. Timekeeping requires a high-performance core CPU but can be undertaken by any node runner. You can enable timekeeping with the following commands.
+
+--timekeeper: To enable timekeeping on the node
+--timekeeper-cpu-cores: To specify which cores the Timekeeper will run on.
