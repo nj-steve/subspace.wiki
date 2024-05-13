@@ -107,4 +107,8 @@ path=/lotus_data/plot10,size=2100G <br/>
 </pre>
 
 
+### Plotting concurrency
+Starting with the February 19th release, plotting performance was improved by increasing internal concurrency. During plotting, there are both parallel and sequential parts of the table generation. By generating several tables simultaneously, we can overlap the sequential parts with parallel parts, thus improving CPU utilization. While generating tables for all records requires significant RAM, producing tables for only a few records at a time offers an optimal balance between CPU and RAM usage. We added the --record-encoding-concurrency option to override the default behavior, which allocates one record for every two cores but does not exceed eight in parallel. According to our internal testing with P-cores, E-cores, and combinations of P+E cores, this setting appears to achieve peak performance. If you prefer to use the previous behavior, or if your RAM usage becomes too high, you can set --record-encoding-concurrency to 1. You may also experiment with setting it to 2, 3, etc., which may yield better results depending on your specific CPU/RAM configuration.
 
+### 绘制并发图
+从 2 月 19 日版本开始，通过增加内部并发性来提高绘图性能。在绘图过程中，表格生成有并行部分和顺序部分。通过同时生成多个表，我们可以将顺序部分与并行部分重叠，从而提高 CPU 利用率。虽然为所有记录生成表需要大量 RAM，但一次仅为少数记录生成表可在 CPU 和 RAM 使用之间实现最佳平衡。我们添加了 --record-encoding-concurrency 选项来覆盖默认行为，该行为为每两个核心分配一条记录，但并行不超过 8 个。根据我们对 P 核心、E 核心以及 P+E 核心组合的内部测试，此设置似乎可以实现峰值性能。如果您更喜欢使用以前的行为，或者您的 RAM 使用率变得太高，您可以将 --record-encoding-concurrency 设置为 1。您也可以尝试将其设置为 2、3 等，这可能会产生更好的效果结果取决于您特定的 CPU/RAM 配置。
